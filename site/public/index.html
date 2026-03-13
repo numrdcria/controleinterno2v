@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PORNO GAY</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="hero panel">
+            <div>
+                <p class="eyebrow">Painel interno compartilhado</p>
+                <h1>StreamCare Control</h1>
+                <p class="hero-copy">
+                    Controle ponto, atendimentos, clientes em renovação e cobrança Pix com envio por WhatsApp.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <button type="button" class="ghost" id="refreshBtn">Atualizar</button>
+                <button type="button" id="runAutomationBtn">Rodar automação</button>
+                <button type="button" class="ghost" id="loadDemoBtn">Carga demo</button>
+                <button type="button" class="danger ghost" id="resetBtn">Limpar base</button>
+            </div>
+            <div id="statusChips" class="status-row"></div>
+        </header>
+
+        <section id="statsGrid" class="stats-grid"></section>
+
+        <section class="panel-grid">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Integrações</p>
+                        <h2>Diagnóstico do sistema</h2>
+                    </div>
+                    <div class="section-actions">
+                        <button type="button" class="ghost small" id="exportClientsBtn">Exportar clientes</button>
+                        <button type="button" class="ghost small" id="exportChargesBtn">Exportar cobranças</button>
+                    </div>
+                </div>
+                <div id="diagnosticsList" class="diagnostics-list"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Renovação</p>
+                        <h2>Cliente / cobrança recorrente</h2>
+                    </div>
+                </div>
+                <form id="clientForm" class="form-grid">
+                    <input type="hidden" name="id" />
+                    <label>
+              <span>Nome do cliente</span>
+              <input name="nome" required placeholder="Ex.: João Pereira" />
+            </label>
+                    <label>
+              <span>WhatsApp</span>
+              <input name="whatsapp" required placeholder="5511999999999" />
+            </label>
+                    <label>
+              <span>Email</span>
+              <input name="email" type="email" required placeholder="cliente@email.com" />
+            </label>
+                    <label>
+              <span>CPF</span>
+              <input name="cpf" placeholder="Apenas números" maxlength="14" />
+            </label>
+                    <label>
+              <span>Produto / streaming</span>
+              <input name="streaming" required placeholder="Netflix Premium" />
+            </label>
+                    <label>
+              <span>Valor da renovação</span>
+              <input name="valor" type="number" min="0.01" step="0.01" required />
+            </label>
+                    <label>
+              <span>Próximo vencimento</span>
+              <input name="proximoVencimento" type="date" required />
+            </label>
+                    <label>
+              <span>Recorrência em meses</span>
+              <input name="recorrenciaMeses" type="number" min="1" max="24" value="1" required />
+            </label>
+                    <label class="full-width">
+              <span>Observação</span>
+              <textarea name="observacao" rows="3" placeholder="Preferências de cobrança ou observações internas"></textarea>
+            </label>
+                    <label class="checkbox-field">
+              <input name="ativo" type="checkbox" checked />
+              <span>Cliente ativo</span>
+            </label>
+                    <label class="checkbox-field">
+              <input name="automacaoAtiva" type="checkbox" checked />
+              <span>Automação habilitada</span>
+            </label>
+                    <div class="form-actions full-width">
+                        <button type="submit">Salvar cliente</button>
+                        <button type="button" class="ghost" id="clientCancelBtn">Cancelar edição</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Operação</p>
+                        <h2>Registrar ponto</h2>
+                    </div>
+                </div>
+                <form id="pontoForm" class="form-grid compact-form">
+                    <label>
+              <span>Funcionária</span>
+              <input name="nome" required placeholder="Ex.: Maria Oliveira" />
+            </label>
+                    <label>
+              <span>Cargo</span>
+              <input name="cargo" required placeholder="Analista" />
+            </label>
+                    <label>
+              <span>Tipo</span>
+              <select name="tipo" required>
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
+              </select>
+            </label>
+                    <label class="full-width">
+              <span>Observação</span>
+              <textarea name="observacao" rows="3" placeholder="Comentário opcional"></textarea>
+            </label>
+                    <div class="form-actions full-width">
+                        <button type="submit">Salvar ponto</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Suporte</p>
+                        <h2>Novo atendimento</h2>
+                    </div>
+                </div>
+                <form id="ticketForm" class="form-grid compact-form">
+                    <label>
+              <span>Cliente</span>
+              <input name="clienteNome" required />
+            </label>
+                    <label>
+              <span>WhatsApp</span>
+              <input name="whatsapp" required />
+            </label>
+                    <label>
+              <span>Streaming</span>
+              <input name="streaming" required />
+            </label>
+                    <label>
+              <span>Analista</span>
+              <input name="analista" required />
+            </label>
+                    <label>
+              <span>Prazo</span>
+              <input name="prazo" type="date" required />
+            </label>
+                    <label>
+              <span>Status</span>
+              <select name="status">
+                <option value="Pendente">Pendente</option>
+                <option value="Em andamento">Em andamento</option>
+                <option value="Concluido">Concluído</option>
+              </select>
+            </label>
+                    <label class="full-width">
+              <span>Problema</span>
+              <textarea name="problema" rows="3" required></textarea>
+            </label>
+                    <label class="full-width">
+              <span>Solução</span>
+              <textarea name="solucao" rows="3" required></textarea>
+            </label>
+                    <div class="form-actions full-width">
+                        <button type="submit">Salvar atendimento</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Cobrança automática</p>
+                    <h2>Clientes em renovação</h2>
+                </div>
+                <div class="section-actions">
+                    <button type="button" class="ghost small" id="sortClientsBtn">Ordenar por vencimento</button>
+                </div>
+            </div>
+            <div id="clientList" class="card-list"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Pix + WhatsApp</p>
+                    <h2>Cobranças geradas</h2>
+                </div>
+                <div class="section-actions">
+                    <button type="button" class="ghost small" id="exportTicketsBtn">Exportar tickets</button>
+                    <button type="button" class="ghost small" id="exportPontosBtn">Exportar pontos</button>
+                </div>
+            </div>
+            <div id="chargeList" class="card-list"></div>
+        </section>
+
+        <section class="split-sections">
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Suporte</p>
+                        <h2>Atendimentos</h2>
+                    </div>
+                </div>
+                <div id="ticketList" class="card-list"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Time</p>
+                        <h2>Pontos registrados</h2>
+                    </div>
+                </div>
+                <div id="pontoList" class="card-list"></div>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Auditoria</p>
+                    <h2>Log da automação</h2>
+                </div>
+            </div>
+            <div id="logList" class="log-list"></div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="/script.js" defer></script>
+</body>
+
+</html>
